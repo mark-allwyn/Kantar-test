@@ -114,6 +114,8 @@ class RatingEngine:
         chosen_index = select_level(probabilities, method=selection_method)
 
         # Get level details
+        # Note: The anchor_texts are always ordered to match level_labels and level_values,
+        # regardless of polarity. So chosen_index directly maps to the correct level.
         chosen_value = scale.level_values[chosen_index]
         chosen_label = scale.level_labels[chosen_index]
 
@@ -137,7 +139,8 @@ class RatingEngine:
                 "probability_stats": {
                     "entropy": float(-np.sum(probabilities * np.log(probabilities + 1e-10))),
                     "max_prob": float(np.max(probabilities)),
-                    "confidence": float(probabilities[chosen_index])
+                    "confidence": float(probabilities[chosen_index]),
+                    "chosen_index": chosen_index
                 }
             }
 

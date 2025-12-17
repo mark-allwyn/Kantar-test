@@ -197,13 +197,13 @@ def create_default_scales() -> ScaleRegistry:
         version="v1",
         num_reference_sets=6,
         anchor_text_sets=[
-            # Set 0: Novelty framing with level guidance
+            # Set 0: Moderate, contextual framing (FIXED 2025-12-17)
             [
-                "Level 1 - Most novel: This is extremely novel. I've never encountered anything like it. Exceptionally unique.",
-                "Level 2: This is very novel. It's quite different from what I usually see. Highly distinctive.",
-                "Level 3: This is somewhat novel. It has some fresh elements. Moderately unique.",
-                "Level 4: This is slightly novel. Mostly familiar with a few new touches. Limited uniqueness.",
-                "Level 5 - Least novel: This is not at all novel. It's the same old thing. No uniqueness."
+                "This is quite new and different for a scratchcard. It offers features I haven't seen before in this category.",
+                "This is fairly new and different. It has some distinctive elements that make it stand out from typical scratchcards.",
+                "This is somewhat new and different. It has a few unique touches but feels familiar overall.",
+                "This is only slightly new. It's similar to other scratchcards with minor variations.",
+                "This is not new at all. It's a standard scratchcard concept I've seen many times before."
             ],
             # Set 1: Innovation framing with level guidance
             [
@@ -510,14 +510,14 @@ def create_default_scales() -> ScaleRegistry:
         version="v1",
         num_reference_sets=6,
         anchor_text_sets=[
-            # Set 0: Direct liking framing - toned down
+            # Set 0: Semantically distinct framing (FIXED 2025-12-17)
             [
-                "I like this extremely. I really enjoy it.",
-                "I like this very much. It appeals to me clearly.",
-                "I like this moderately. It's decent.",
-                "I like this slightly. It's okay with mild positives.",
-                "I neither like nor dislike this. Completely neutral with no feelings either way.",
-                "I do not like this at all. I dislike it."
+                "I find this excellent. It really stands out and I'm genuinely enthusiastic about it.",
+                "I find this quite good. It appeals to me and I have a clearly positive view of it.",
+                "I find this decent. It's reasonably appealing with some positive aspects.",
+                "I find this just okay. It has mild appeal but nothing particularly stands out.",
+                "I feel neutral about this. It neither appeals nor fails to appeal - I have no strong opinion either way.",
+                "I find this unappealing. It doesn't work for me and I have negative feelings about it."
             ],
             # Set 1: Appeal framing - less superlative
             [

@@ -40,6 +40,9 @@ class Scale:
         language: Language code (e.g., "en")
         version: Version string (e.g., "v1")
         is_deprecated: Whether this scale version is deprecated
+        is_reversed_polarity: Whether level 1 represents the most positive response
+            (True for scales like UNIQUENESS where 1="Extremely new" is positive,
+             False for standard scales where 1 is negative/low and 5 is positive/high)
     """
     id: str
     name: str
@@ -52,6 +55,7 @@ class Scale:
     language: str = "en"
     version: str = "v1"
     is_deprecated: bool = False
+    is_reversed_polarity: bool = False
     metadata: dict = field(default_factory=dict)
     anchor_text_sets: Optional[List[List[str]]] = None
     num_reference_sets: int = 1
