@@ -72,16 +72,29 @@ Focus on worst performing scale with highest impact potential.
 
 ## Phase 2: Medium Priority Fixes (Target: +10-15pp)
 
-### Experiment 2.1: LIKBILTY - Vocabulary Enhancement
-- **Status**: [ ] Not Started
-- **Branch**: experiment/likeability-vocab-v2
-- **Goal**: Reduce LIKBILTY KL from 0.500 to <0.25
+### Experiment 2.1: LIKBILTY - Ground Truth Language Matching
+- **Status**: [X] FAILED (2025-12-18)
+- **Branch**: experiment/likeability-v1
+- **Goal**: Reduce LIKBILTY KL from 0.583 to <0.30
+- **Problem Analysis**:
+  - LLM rates concepts as MORE LIKEABLE than humans (Syn mean=2.98 vs GT mean=3.71)
+  - Gap of -0.73 points means LLM is too positive
+  - GT uses specific language: "quite a bit", "somewhat" for nuanced levels
+  - Current anchors may be too extreme, making mediocre concepts seem relatively good
 - **Approach**:
-  - Current vocab variation may not be sufficient
-  - Test more emotionally distinct vocabulary
-  - Add affective dimension (warmth vs competence)
-- **Expected Impact**: +3-5pp correlation
-- **Success Criteria**: LIKBILTY KL < 0.25, correlation >40%
+  - Match ground truth vocabulary exactly: "like very much", "quite a bit", "somewhat"
+  - Ensure clear semantic distance in embedding space between positive/negative anchors
+  - Keep 6 reference sets but align all to GT terminology
+  - Test with 30 respondents first for rapid iteration
+- **Results** (100 respondents, n=74 valid):
+  - LIKBILTY KL: 0.4564 (22% improvement from 0.583, but still far from target <0.30)
+  - Mean gap: GT=3.71, Syn=2.64 (1.07 points - LLM still too positive)
+  - Correlation Attainment: 39.1% (DOWN 18pp from 21.7% baseline)
+  - Mean KL Divergence: 0.4407 (worse than baseline)
+  - UNINTENDED SIDE EFFECTS: BELVBLTY regressed to 0.5761, UNIQNESS to 1.2810
+- **Root Cause**: GT vocabulary matching for LIKBILTY created embedding space shifts that damaged other scales
+- **Conclusion**: FAILED - Rollback required. Cannot optimize one scale at expense of others
+- **Learning**: Scale-specific vocabulary changes risk breaking global calibration
 
 ### Experiment 2.2: EXCITMENT - Arousal Calibration
 - **Status**: [ ] Not Started

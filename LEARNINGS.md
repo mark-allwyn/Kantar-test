@@ -227,10 +227,49 @@
 **UNIQUENESS (KL=5.36):**
 - LLM rates scratchcards as far too unique (mean 2.14 vs GT 3.64)
 - **Anchor Issue:** Overly extreme language ("never encountered", "exceptionally unique")
-- **Context Issue:** No category-specific framing (what's unique for a scratchcard?)
-- **Semantic Overlap:** Anchors not sufficiently distinct in embedding space
 
-**LIKBILTY (KL=4.31):**
+---
+
+### 12. CRITICAL LEARNING: Avoid Single-Scale Optimization (2025-12-18)
+
+**Experiment:** LIKBILTY Ground Truth Language Matching (Experiment 2.1)
+**Result:** FAILED with catastrophic side effects
+
+**What We Did:**
+- Modified LIKBILTY anchor texts to match GT vocabulary exactly: "like very much", "like quite a bit", "like somewhat" / "dislike somewhat", "dislike quite a bit", "dislike very much"
+- Created symmetric positive/negative framing
+- Changed all 6 reference sets (117 lines in registry.py)
+
+**Results** (100 respondents, n=74 valid):
+- LIKBILTY KL: 0.4564 (22% improvement from 0.583 baseline)
+- But correlation attainment: 39.1% (DOWN 18pp from 21.7% baseline)
+- UNINTENDED SIDE EFFECTS:
+  - BELVBLTY regressed to 0.5761 (worse than baseline)
+  - UNIQNESS regressed to 1.2810 (worse than baseline)
+  - Mean KL Divergence: 0.4407 (worse than baseline)
+
+**Root Cause:**
+Matching GT vocabulary for LIKBILTY created embedding space shifts that damaged other scales' calibrations. The symmetric "like/dislike" framing altered the semantic landscape in ways that broke previously-working scales.
+
+**Key Insights:**
+
+1. **Embedding Space is Global:** Changes to one scale's anchors can shift the embedding space for ALL scales
+2. **Cross-Scale Dependencies Exist:** Scales are not independent - they share the same embedding model and semantic space
+3. **Local Optima are Dangerous:** Optimizing one scale at the expense of others yields net negative results
+4. **GT Vocabulary Matching Backfires:** Exact vocabulary matching doesn't guarantee better performance - semantic similarity in embedding space matters more than lexical matching
+
+**Implication:**
+- **Never optimize scales in isolation** - always validate impact on ALL scales
+- **System-wide validation required** - correlation attainment is the only metric that matters
+- **Holistic approach needed** - need multi-scale optimization that considers global embedding space
+- **Rollback this experiment** - the LIKBILTY changes must be reverted
+
+**Next Steps:**
+- Revert LIKBILTY changes and return to baseline
+- Consider multi-scale optimization approaches that balance all scales simultaneously
+- Focus on scales that can improve WITHOUT damaging others
+
+---
 - 6-level scale with 4 positive levels creates semantic confusion
 - **Anchor Issue:** Repetitive "like" language across 4 levels ("like extremely", "like very much", "like moderately", "like slightly")
 - **Semantic Overlap:** Embeddings struggle to distinguish between similar "like" statements

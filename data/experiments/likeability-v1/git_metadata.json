@@ -1,0 +1,12 @@
+{
+  "branch": "experiment/likeability-v1",
+  "commit_hash": "e9533ce",
+  "commit_message": "docs: Document UNIQUENESS optimization failures (Exp 1.2a/1.2b)\n\nExperiments conducted:\n- Experiment 1.2a: Made anchors less demanding\n  Result: KL improved 51% (1.119\u21920.543) but synthetic mean went wrong direction (2.45\u21922.37, target: 3.64)\n\n- Experiment 1.2b: Matched ground truth language exactly\n  Result: KL exploded 5x worse (1.119\u21925.540), synthetic mean dropped to 2.04\n\nRoot cause analysis:\n- LLM perceives scratchcard concepts as MORE unique than humans do\n- GT mean 3.64 = \"somewhat common\", Syn mean 2.45 = \"somewhat unique\"\n- UNIQUENESS is abstract/subjective unlike concrete scales (PRPURINT KL=0.045)\n- Vocabulary matching alone is NOT the solution\n\nKey discovery:\n- Increasing parallel workers from 5\u219210 cuts runtime in half\n- 30 respondents with 10 workers = ~5-6 minutes vs ~25-30 minutes\n\nRecommendation:\n- De-prioritize UNIQUENESS optimization (hard problem)\n- Focus on easier wins: BELVBLTY, LIKBILTY, EXCITMENT\n\n\ud83e\udd16 Generated with [Claude Code](https://claude.com/claude-code)\n\nCo-Authored-By: Claude <noreply@anthropic.com>",
+  "has_uncommitted_changes": true,
+  "n_respondents": 100,
+  "seed": 888,
+  "llm_provider": "openai",
+  "llm_model": "gpt-4o",
+  "embedding_provider": "openai",
+  "embedding_model": "text-embedding-3-small"
+}

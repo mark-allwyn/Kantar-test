@@ -1,0 +1,12 @@
+{
+  "branch": "experiment/uniqueness-match-gt-language-v1",
+  "commit_hash": "bc1b8d5",
+  "commit_message": "docs: Add comprehensive experiment plan to close 61.6pp gap to 85% target",
+  "has_uncommitted_changes": true,
+  "n_respondents": 30,
+  "seed": 888,
+  "llm_provider": "openai",
+  "llm_model": "gpt-4o",
+  "embedding_provider": "openai",
+  "embedding_model": "text-embedding-3-small"
+}

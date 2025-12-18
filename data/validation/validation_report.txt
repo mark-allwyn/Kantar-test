@@ -1,55 +1,55 @@
 Validation Report
 ================================================================================
 
-Generated: 2025-12-18 14:36:27
+Generated: 2025-12-18 15:25:47
 
 Git Metadata:
 ================================================================================
-  Branch: experiment/uniqueness-match-gt-language-v1
-  Commit: bc1b8d5
+  Branch: experiment/likeability-v1
+  Commit: e9533ce
   Uncommitted Changes: Yes
 
 Model Configuration:
 ================================================================================
   LLM: openai/gpt-4o
   Embedding: openai/text-embedding-3-small
-  Respondents: 30
+  Respondents: 100
   Seed: 888
 
 Dataset Sizes:
 ================================================================================
   Ground Truth: 400 respondents, 8400 responses
-  Synthetic: 19 respondents, 570 responses
+  Synthetic: 74 respondents, 2220 responses
 
 Questions Compared: 7
 
 Overall Performance:
 ================================================================================
 
-Mean KL Divergence: 1.0259
+Mean KL Divergence: 0.4407
   Interpretation: Lower is better, 0 = perfect match
   < 0.05 = Excellent
   0.05-0.10 = Good
   0.10-0.20 = Acceptable
   > 0.20 = Needs improvement
 
-Mean KS Statistic: 0.3096
+Mean KS Statistic: 0.3191
   (Lower is better, 0 = identical)
 
-Mean KS Similarity: 0.6904
+Mean KS Similarity: 0.6809
   Interpretation:
     > 0.85 = Good (paper benchmark)
     Paper results: GPT-4o SSR = 0.88, Gemini-2f SSR = 0.80
 
-Mean Absolute Error (on means): 0.6480
+Mean Absolute Error (on means): 0.6500
 
-Correlation (on means): 0.1845
+Correlation (on means): 0.3327
   Interpretation: How well mean scores match
   > 0.9 = Excellent
   0.7-0.9 = Good
   < 0.7 = Needs improvement
 
-Correlation Attainment: 21.7%
+Correlation Attainment: 39.1%
   Target: >85% (human test-retest reliability)
   Paper Benchmark: ~90%
 
@@ -58,55 +58,55 @@ Best Performing Questions (Lowest KL Divergence):
 ================================================================================
 
 PRPURINT
-  KL Divergence: 0.0867
-  Mean GT: 3.21, Syn: 3.53
-  Sample sizes: GT=1200, Syn=57
+  KL Divergence: 0.0677
+  Mean GT: 3.21, Syn: 3.50
+  Sample sizes: GT=1200, Syn=222
 
 RELVANCE
-  KL Divergence: 0.1143
-  Mean GT: 2.44, Syn: 2.82
-  Sample sizes: GT=1200, Syn=57
+  KL Divergence: 0.1345
+  Mean GT: 2.44, Syn: 2.94
+  Sample sizes: GT=1200, Syn=222
 
 PRVALMNY
-  KL Divergence: 0.2381
-  Mean GT: 3.54, Syn: 3.05
-  Sample sizes: GT=1200, Syn=57
-
-BELVBLTY
-  KL Divergence: 0.2824
-  Mean GT: 3.03, Syn: 2.53
-  Sample sizes: GT=1200, Syn=57
+  KL Divergence: 0.1808
+  Mean GT: 3.54, Syn: 2.96
+  Sample sizes: GT=1200, Syn=222
 
 EXCITMENT
-  KL Divergence: 0.3366
-  Mean GT: 2.59, Syn: 2.07
-  Sample sizes: GT=1200, Syn=57
+  KL Divergence: 0.3885
+  Mean GT: 2.59, Syn: 2.00
+  Sample sizes: GT=1200, Syn=222
+
+LIKBILTY
+  KL Divergence: 0.4564
+  Mean GT: 3.71, Syn: 2.64
+  Sample sizes: GT=1200, Syn=222
 
 
 Worst Performing Questions (Highest KL Divergence):
 ================================================================================
 
 UNIQNESS
-  KL Divergence: 5.5402
-  Mean GT: 3.64, Syn: 2.04
-  Sample sizes: GT=1200, Syn=57
-
-LIKBILTY
-  KL Divergence: 0.5831
-  Mean GT: 3.71, Syn: 2.98
-  Sample sizes: GT=1200, Syn=57
-
-EXCITMENT
-  KL Divergence: 0.3366
-  Mean GT: 2.59, Syn: 2.07
-  Sample sizes: GT=1200, Syn=57
+  KL Divergence: 1.2810
+  Mean GT: 3.64, Syn: 2.95
+  Sample sizes: GT=1200, Syn=222
 
 BELVBLTY
-  KL Divergence: 0.2824
-  Mean GT: 3.03, Syn: 2.53
-  Sample sizes: GT=1200, Syn=57
+  KL Divergence: 0.5761
+  Mean GT: 3.03, Syn: 2.19
+  Sample sizes: GT=1200, Syn=222
+
+LIKBILTY
+  KL Divergence: 0.4564
+  Mean GT: 3.71, Syn: 2.64
+  Sample sizes: GT=1200, Syn=222
+
+EXCITMENT
+  KL Divergence: 0.3885
+  Mean GT: 2.59, Syn: 2.00
+  Sample sizes: GT=1200, Syn=222
 
 PRVALMNY
-  KL Divergence: 0.2381
-  Mean GT: 3.54, Syn: 3.05
-  Sample sizes: GT=1200, Syn=57
+  KL Divergence: 0.1808
+  Mean GT: 3.54, Syn: 2.96
+  Sample sizes: GT=1200, Syn=222
