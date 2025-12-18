@@ -643,3 +643,43 @@ Baseline (gpt-4o-mini)  →  GPT-4o  →  +UNIQUENESS Fix  →  +LIKBILTY Fix
     - Use varied vocabulary (avoid repetition)
 14. **Combined interventions are additive:** GPT-4o (+6.8pp) + UNIQUENESS fix (+5.4pp) + LIKBILTY fix (+11.2pp) = +23.4pp total
 15. **Still 50.2pp below 85% target** - Significant progress made but large gap remains
+
+---
+
+### 8. UNIQUENESS Scale is Exceptionally Difficult (2025-12-18)
+
+**Problem:** UNIQUENESS has catastrophic KL divergence (1.119) - by far the worst performing scale.
+
+**Root Cause Analysis:**
+- Ground truth mean: 3.64 (between "Neither unique nor common" and "Somewhat common")
+- Baseline synthetic mean: 2.45 (between "Somewhat unique" and "Very unique")
+- LLM rates scratchcard concepts as MORE unique than humans do
+
+**Failed Experiments:**
+
+1. **Experiment 1.2a - Make anchors less demanding** (branch: experiment/uniqueness-raise-scores-v1)
+   - Hypothesis: Remove intensifiers and contextual language to lower the bar for uniqueness
+   - Result: KL=0.543 (51% improvement), but synthetic mean dropped to 2.37 (WRONG DIRECTION)
+   - Learning: Making anchors less demanding made concepts seem EVEN MORE unique
+
+2. **Experiment 1.2b - Match ground truth language** (branch: experiment/uniqueness-match-gt-language-v1)
+   - Hypothesis: Use exact GT phrasing "unique vs common" instead of "new and different"
+   - Result: KL=5.540 (5x WORSE!), synthetic mean=2.04
+   - Learning: Exact GT matching made anchors too semantically similar, everything clustered to "very unique"
+
+**Key Insights:**
+- UNIQUENESS is an abstract/subjective concept unlike concrete scales (purchase intent, excitement)
+- Vocabulary matching (unique/common vs new/different) is NOT the solution
+- The issue appears to be fundamental to how LLMs perceive novelty vs how humans do
+- PRPURINT (Purchase Intent) works excellently (KL=0.045) because it uses concrete, action-oriented language
+
+**Recommendation:** 
+- De-prioritize UNIQUENESS optimization - it's a hard problem
+- Focus on easier wins: BELVBLTY (KL=0.512), LIKBILTY (KL=0.500), EXCITMENT (KL=0.398)
+- Consider systemic improvements (better embeddings, LLM model comparison) that help ALL scales
+
+**Speed Optimization Discovery:**
+- Increasing parallel workers from 5→10 cuts runtime in half
+- 30 respondents with 10 workers completes in ~5-6 minutes vs ~25-30 minutes with 5 workers
+- Enables much faster iteration cycles
+

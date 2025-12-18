@@ -24,15 +24,16 @@
 Focus on worst performing scale with highest impact potential.
 
 ### Experiment 1.1: UNIQNESS - Baseline Analysis
-- **Status**: [ ] Not Started
-- **Branch**: experiment/uniqueness-baseline-analysis
+- **Status**: [x] COMPLETE (2025-12-18)
+- **Branch**: experiment/baseline-2025-12-18 (baseline validation)
 - **Goal**: Understand why UNIQNESS has catastrophic KL=1.119
-- **Approach**:
-  - Review current UNIQNESS anchor texts
-  - Analyze distribution mismatch (ground truth vs synthetic)
-  - Check if LLM is systematically under-rating or over-rating
-- **Expected Impact**: Diagnostic only
-- **Success Criteria**: Clear hypothesis for next experiment
+- **Findings**:
+  - LLM is systematically UNDER-RATING uniqueness
+  - Ground Truth Mean: 3.64 (moderately unique)
+  - Synthetic Mean: 2.45 (not very unique)
+  - Gap: -1.19 points (33% lower than should be)
+  - Root Cause: Current "moderate contextual language" makes concepts seem TOO unique, so LLM rates them lower
+- **Hypothesis**: Need to make anchors LESS distinctive so LLM rates concepts as MORE unique
 
 ### Experiment 1.2: UNIQNESS - Conservative Adjustment
 - **Status**: [ ] Not Started
