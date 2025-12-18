@@ -1,0 +1,66 @@
+# Git Experiment Workflow - Quick Reference Card
+
+## Daily Commands
+
+# Start new experiment
+git checkout experiment/baseline-2025-12-18
+git checkout -b experiment/<name>
+
+# Make changes
+vim src/scales/registry.py
+
+# Test
+python run_full_pipeline.py -n 100 --seed 888 --model gpt-4o
+
+# Validate
+python run_validation.py
+
+# If successful - commit & tag
+git add src/scales/registry.py
+git commit  # Use template from docs/COMMIT_TEMPLATE.md
+git tag exp-<name>-<correlation>pct
+git push origin experiment/<name> --tags
+
+# If failed - document & discard
+git reset --hard HEAD
+git checkout experiment/baseline-2025-12-18
+
+## Comparison & Rollback
+
+# Compare two experiments
+./scripts/compare_experiments.sh baseline-current-state exp-uniq-28pct
+git diff tag1 tag2 src/scales/registry.py
+
+# Rollback to specific experiment
+git checkout <tag-name> src/scales/registry.py
+
+# Rollback to baseline
+git checkout baseline-current-state src/scales/registry.py
+
+## Finding Best Results
+
+# List all successful experiments
+git tag -l "exp-*-*pct" | grep -v FAILED | sort -t- -k3 -nr
+
+# View experiment details
+git log <tag-name> -1 --pretty=format:"%B"
+
+# Checkout best performer
+git checkout <tag-name>
+
+## Key Principles
+
+1. NEVER touch main branch
+2. Always branch from baseline (unless building on success)
+3. Test one scale at a time for clarity
+4. Tag everything - even failures
+5. Use structured commits
+6. Compare frequently
+
+## File Locations
+
+- Workflow docs: docs/EXPERIMENT_WORKFLOW.md
+- Commit template: docs/COMMIT_TEMPLATE.md
+- Comparison script: scripts/compare_experiments.sh
+- Validation: data/validation/validation_report.txt
+- Experiments: data/experiments/<branch-name>/

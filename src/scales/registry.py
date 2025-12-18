@@ -197,7 +197,7 @@ def create_default_scales() -> ScaleRegistry:
         version="v1",
         num_reference_sets=6,
         anchor_text_sets=[
-            # Set 0: Moderate, contextual framing (FIXED 2025-12-17)
+            # Set 0: Moderate, contextual framing (FIXED 2025-12-18)
             [
                 "This is quite new and different for a scratchcard. It offers features I haven't seen before in this category.",
                 "This is fairly new and different. It has some distinctive elements that make it stand out from typical scratchcards.",
@@ -205,45 +205,45 @@ def create_default_scales() -> ScaleRegistry:
                 "This is only slightly new. It's similar to other scratchcards with minor variations.",
                 "This is not new at all. It's a standard scratchcard concept I've seen many times before."
             ],
-            # Set 1: Innovation framing with level guidance
+            # Set 1: Innovation framing - moderate tone (FIXED 2025-12-18)
             [
-                "Level 1 - Highest innovation: This is highly innovative. A truly groundbreaking concept.",
-                "Level 2: This is quite innovative. It brings new ideas to the table.",
-                "Level 3: This is moderately innovative. Some creative elements present.",
-                "Level 4: This is barely innovative. Just minor tweaks to the usual.",
-                "Level 5 - No innovation: This is not innovative at all. Completely conventional."
+                "For a scratchcard, this is quite innovative. It brings some fresh ideas to this category.",
+                "This is fairly innovative for a scratchcard. It has some new creative elements.",
+                "This is moderately innovative. It has some creative touches but nothing groundbreaking.",
+                "This is barely innovative. Just small tweaks to familiar scratchcard concepts.",
+                "This is not innovative at all. It's a conventional scratchcard I've seen before."
             ],
-            # Set 2: Distinctiveness framing with level guidance
+            # Set 2: Distinctiveness framing - contextual (FIXED 2025-12-18)
             [
-                "Level 1 - Most distinctive: This is extremely distinctive. It stands out completely.",
-                "Level 2: This is very distinctive. It has clear unique qualities.",
-                "Level 3: This is somewhat distinctive. Has some special features.",
-                "Level 4: This is barely distinctive. Mostly blends in with others.",
-                "Level 5 - Not distinctive: This is not distinctive at all. Completely generic."
+                "This is quite distinctive for a scratchcard. It has features that set it apart in this category.",
+                "This is fairly distinctive. It has some clear qualities that differentiate it from typical scratchcards.",
+                "This is somewhat distinctive. It has a few special features but remains familiar.",
+                "This is barely distinctive. It mostly resembles other scratchcards I've seen.",
+                "This is not distinctive at all. It's completely typical of scratchcards."
             ],
-            # Set 3: Originality framing with level guidance
+            # Set 3: Originality framing - grounded (FIXED 2025-12-18)
             [
-                "Level 1 - Highly original: This is highly original. A truly fresh take.",
-                "Level 2: This is quite original. Brings something new to the mix.",
-                "Level 3: This is moderately original. Has some unique aspects.",
-                "Level 4: This is slightly original. Mostly derivative with small changes.",
-                "Level 5 - Not original: This is not original at all. It's a carbon copy."
+                "For a scratchcard, this is quite original. It offers a fresh perspective on this format.",
+                "This is fairly original. It brings some new elements to the scratchcard concept.",
+                "This is moderately original. It has some unique aspects mixed with familiar ones.",
+                "This is slightly original. Mostly familiar with minor variations.",
+                "This is not original at all. It's a standard scratchcard design."
             ],
-            # Set 4: Uniqueness direct with level guidance
+            # Set 4: Uniqueness direct - moderate (FIXED 2025-12-18)
             [
-                "Level 1 - Completely unique: This is completely unique. One of a kind.",
-                "Level 2: This is very unique. Clearly different from alternatives.",
-                "Level 3: This is somewhat unique. Has distinguishing features.",
-                "Level 4: This is barely unique. Quite similar to others.",
-                "Level 5 - Not unique: This is not unique at all. Identical to everything else."
+                "This is quite unique for a scratchcard. It stands out with features I haven't encountered in this category.",
+                "This is fairly unique. It's noticeably different from most scratchcards I've seen.",
+                "This is somewhat unique. It has some distinguishing features but feels mostly familiar.",
+                "This is barely unique. It's quite similar to other scratchcards.",
+                "This is not unique at all. It's identical to many scratchcards I've seen."
             ],
-            # Set 5: Familiarity (reverse framing) with level guidance
+            # Set 5: Familiarity reverse - contextual (FIXED 2025-12-18)
             [
-                "Level 1 - Most unfamiliar: This is completely unfamiliar. I've never seen this before.",
-                "Level 2: This is quite unfamiliar. Much different than I'm used to.",
-                "Level 3: This is moderately unfamiliar. Some new and some familiar.",
-                "Level 4: This is mostly familiar. Just slight variations from the norm.",
-                "Level 5 - Totally familiar: This is totally familiar. I've seen this countless times."
+                "For a scratchcard, this is quite unfamiliar. I haven't seen these features before in this category.",
+                "This is fairly unfamiliar. It's noticeably different from scratchcards I typically see.",
+                "This is moderately unfamiliar. It has some new elements mixed with familiar ones.",
+                "This is mostly familiar. Just slight variations from typical scratchcards.",
+                "This is completely familiar. I've seen this exact type of scratchcard many times."
             ]
         ]
     ))
@@ -510,7 +510,7 @@ def create_default_scales() -> ScaleRegistry:
         version="v1",
         num_reference_sets=6,
         anchor_text_sets=[
-            # Set 0: Semantically distinct framing (FIXED 2025-12-17)
+            # Set 0: Semantically distinct framing (FIXED 2025-12-18)
             [
                 "I find this excellent. It really stands out and I'm genuinely enthusiastic about it.",
                 "I find this quite good. It appeals to me and I have a clearly positive view of it.",
@@ -519,50 +519,50 @@ def create_default_scales() -> ScaleRegistry:
                 "I feel neutral about this. It neither appeals nor fails to appeal - I have no strong opinion either way.",
                 "I find this unappealing. It doesn't work for me and I have negative feelings about it."
             ],
-            # Set 1: Appeal framing - less superlative
+            # Set 1: Appeal framing - varied vocabulary (FIXED 2025-12-18)
             [
-                "This is extremely appealing to me. Very high appeal.",
-                "This is very appealing to me. Clear appeal.",
-                "This is moderately appealing to me. Decent appeal.",
-                "This is slightly appealing to me. Mild appeal.",
-                "This is neither appealing nor unappealing. Neutral - no opinion.",
-                "This is not appealing at all to me. Unappealing."
+                "This is outstanding to me. I find it remarkably appealing.",
+                "This is quite appealing to me. I have a clearly positive response to it.",
+                "This is reasonably appealing to me. I find it acceptable overall.",
+                "This is somewhat appealing to me. I have mild interest in it.",
+                "This is neither appealing nor unappealing. I feel completely neutral about it.",
+                "This is not appealing at all to me. I find it off-putting."
             ],
-            # Set 2: Favorability framing - more measured
+            # Set 2: Favorability framing - distinct levels (FIXED 2025-12-18)
             [
-                "I'm extremely favorable toward this. Very positive view.",
-                "I'm very favorable toward this. Clearly positive view.",
-                "I'm moderately favorable toward this. Somewhat positive.",
-                "I'm slightly favorable toward this. Mildly positive.",
-                "I'm neither favorable nor unfavorable. Neutral stance with no opinion.",
-                "I'm completely unfavorable toward this. Negative view."
+                "I'm highly favorable toward this. I view it very positively.",
+                "I'm quite favorable toward this. I see it in a clearly positive light.",
+                "I'm moderately favorable toward this. I have a reasonably positive view.",
+                "I'm mildly favorable toward this. I lean slightly positive.",
+                "I'm neither favorable nor unfavorable. I hold no opinion either way.",
+                "I'm unfavorable toward this. I view it negatively."
             ],
-            # Set 3: Enjoyment framing - reduced enthusiasm
+            # Set 3: Enjoyment framing - semantic distance (FIXED 2025-12-18)
             [
-                "I enjoy this extremely. I really like it.",
-                "I enjoy this very much. I find it quite pleasant.",
-                "I enjoy this moderately. It's reasonably enjoyable.",
-                "I enjoy this slightly. Mildly enjoyable.",
-                "I neither enjoy nor disenjoy this. Indifferent with no feelings.",
-                "I do not enjoy this at all. I find it unpleasant."
+                "I thoroughly enjoy this. I find it genuinely delightful.",
+                "I enjoy this quite a bit. I find it notably pleasant.",
+                "I enjoy this reasonably. It's moderately enjoyable to me.",
+                "I enjoy this a little. It's mildly pleasant.",
+                "I neither enjoy nor disenjoy this. I'm completely indifferent.",
+                "I do not enjoy this. I find it unpleasant."
             ],
-            # Set 4: Attraction framing - balanced
+            # Set 4: Attraction framing - clear progression (FIXED 2025-12-18)
             [
-                "I'm extremely attracted to this. Very drawn to it.",
-                "I'm very attracted to this. Clearly drawn to it.",
-                "I'm moderately attracted to this. Somewhat drawn to it.",
-                "I'm slightly attracted to this. Mildly drawn to it.",
-                "I'm neither attracted nor repelled. No feelings in either direction.",
-                "I'm not attracted at all to this. Actually repelled by it."
+                "I'm strongly attracted to this. I find it compelling.",
+                "I'm quite attracted to this. I'm clearly drawn to it.",
+                "I'm moderately attracted to this. I'm somewhat interested in it.",
+                "I'm mildly attracted to this. I have slight interest.",
+                "I'm neither attracted nor repelled. I have no feelings about it.",
+                "I'm not attracted to this. I find it off-putting."
             ],
-            # Set 5: Positive sentiment - moderate tone
+            # Set 5: Sentiment framing - varied adjectives (FIXED 2025-12-18)
             [
-                "My feelings are extremely positive. It's excellent.",
-                "My feelings are very positive. It's quite good.",
-                "My feelings are moderately positive. It's decent.",
-                "My feelings are slightly positive. It's okay.",
-                "My feelings are neutral. Neither positive nor negative at all.",
-                "My feelings are very negative. It's poor."
+                "My feelings are very positive. I find it outstanding.",
+                "My feelings are clearly positive. I find it quite good.",
+                "My feelings are somewhat positive. I find it acceptable.",
+                "My feelings are mildly positive. I find it okay.",
+                "My feelings are neutral. I have no opinion about it.",
+                "My feelings are negative. I find it poor."
             ]
         ]
     ))
@@ -593,47 +593,47 @@ def create_default_scales() -> ScaleRegistry:
         version="v1",
         num_reference_sets=6,
         anchor_text_sets=[
-            # Set 0: Direct excitement framing
+            # Set 0: Moderate, grounded excitement framing (FIXED 2025-12-18)
             [
-                "This is very exciting. It really grabs my attention.",
-                "This is somewhat exciting. It has decent appeal.",
-                "This is not very exciting. Limited appeal to me.",
-                "This is not at all exciting. Completely boring."
+                "I find this genuinely exciting. It captures my interest and stands out as something engaging.",
+                "I find this reasonably exciting. It has some interesting elements that catch my attention.",
+                "I don't find this very exciting. It's fairly ordinary and doesn't generate much interest.",
+                "I don't find this exciting at all. It's quite mundane and doesn't capture my interest."
             ],
-            # Set 1: Enthusiasm framing
+            # Set 1: Interest-based framing (toned down)
             [
-                "I'm very enthusiastic about this. It energizes me.",
-                "I'm moderately enthusiastic about this. It interests me.",
-                "I'm not very enthusiastic about this. Minimal interest.",
-                "I'm not at all enthusiastic about this. Zero interest."
+                "This holds strong interest for me. It's definitely engaging and worth attention.",
+                "This holds moderate interest for me. It has some engaging qualities.",
+                "This holds limited interest for me. It's fairly standard and routine.",
+                "This holds no real interest for me. It's quite ordinary with nothing engaging."
             ],
-            # Set 2: Thrill and stimulation
+            # Set 2: Attention-grabbing framing (realistic)
             [
-                "This is thrilling. Highly stimulating and engaging.",
-                "This is fairly interesting. Moderately stimulating.",
-                "This is rather dull. Not very stimulating.",
-                "This is completely dull. Utterly unstimulating."
+                "This captures my attention well. I find it notably interesting.",
+                "This captures some of my attention. I find it reasonably interesting.",
+                "This doesn't capture much attention. It seems fairly routine to me.",
+                "This doesn't capture my attention. It seems quite plain and uninteresting."
             ],
-            # Set 3: Captivation framing
+            # Set 3: Engagement level framing (grounded)
             [
-                "This captivates me. Totally engaging and fascinating.",
-                "This somewhat captivates me. Reasonably engaging.",
-                "This barely captivates me. Minimally engaging.",
-                "This doesn't captivate me at all. Completely unengaging."
+                "I find this engaging. It has qualities that make it stand out positively.",
+                "I find this somewhat engaging. It has a few noteworthy aspects.",
+                "I don't find this very engaging. It's rather unremarkable overall.",
+                "I don't find this engaging at all. It's quite uninteresting and plain."
             ],
-            # Set 4: Interest generation
+            # Set 4: Appeal framing (measured)
             [
-                "This generates strong interest. Very compelling.",
-                "This generates some interest. Moderately compelling.",
-                "This generates little interest. Barely compelling.",
-                "This generates no interest. Not compelling at all."
+                "This has genuine appeal to me. I find it distinctly interesting.",
+                "This has decent appeal to me. I find it moderately interesting.",
+                "This has limited appeal to me. It's fairly unexceptional.",
+                "This has no appeal to me. It's quite dull and unengaging."
             ],
-            # Set 5: Appeal and attraction
+            # Set 5: Reaction framing (neutral-to-positive)
             [
-                "This is highly appealing. Very attractive to me.",
-                "This is moderately appealing. Somewhat attractive.",
-                "This is barely appealing. Not very attractive.",
-                "This is not appealing at all. Completely unattractive."
+                "My reaction to this is positive. It stands out as something worthwhile.",
+                "My reaction to this is reasonably positive. It has some merit.",
+                "My reaction to this is fairly neutral. It's quite standard.",
+                "My reaction to this is indifferent. It's unremarkable and ordinary."
             ]
         ]
     ))

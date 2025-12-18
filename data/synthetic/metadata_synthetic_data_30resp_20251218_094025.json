@@ -1,0 +1,19 @@
+{
+  "generation_timestamp": "2025-12-18T09:40:26.240329",
+  "n_respondents": 30,
+  "n_concepts": 8,
+  "concepts_per_respondent": 3,
+  "questions_asked": "all",
+  "random_seed": 20251218,
+  "valid_respondents": 25,
+  "screened_respondents": 5,
+  "output_file": "data/synthetic/synthetic_data_30resp_20251218_094025.xlsx",
+  "models": {
+    "llm_provider": "openai",
+    "llm_model": "gpt-4o",
+    "embedding_provider": "openai",
+    "embedding_model": "text-embedding-3-small",
+    "temperature": 0.5
+  },
+  "parallel_workers": 5
+}

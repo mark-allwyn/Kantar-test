@@ -16,8 +16,8 @@ from dotenv import load_dotenv
 load_dotenv()
 
 from src.persona.generator import PersonaGenerator
-from src.llm.client import LLMClient
-from src.ssr.embeddings import EmbeddingService
+from src.llm.factory import create_llm_client
+from src.ssr.embedding_factory import create_embedding_service
 from src.ssr.rating_engine import RatingEngine
 from src.scales.registry import create_default_scales
 from src.survey.question_handler import QuestionHandler
@@ -40,8 +40,16 @@ def main():
                        help='Specific questions to ask (default: all)')
     parser.add_argument('--concepts-per-resp', type=int, default=3,
                        help='Number of concepts per respondent (default: 3)')
-    parser.add_argument('--model', type=str, default='gpt-4o-mini',
-                       help='LLM model to use (default: gpt-4o-mini)')
+    parser.add_argument('--llm-provider', type=str, default='openai',
+                       choices=['openai', 'gemini'],
+                       help='LLM provider (default: openai)')
+    parser.add_argument('--model', type=str,
+                       help='LLM model (default: provider-specific)')
+    parser.add_argument('--embedding-provider', type=str, default='openai',
+                       choices=['openai', 'gemini'],
+                       help='Embedding provider (default: openai)')
+    parser.add_argument('--embedding-model', type=str,
+                       help='Embedding model (default: provider-specific)')
     parser.add_argument('--parallel', type=int, default=5,
                        help='Number of parallel workers (default: 5)')
 
@@ -54,7 +62,10 @@ def main():
     print(f"  Respondents: {args.respondents}")
     print(f"  Concepts per Respondent: {args.concepts_per_resp}")
     print(f"  Random Seed: {args.seed}")
-    print(f"  Model: {args.model}")
+    print(f"  LLM Provider: {args.llm_provider}")
+    print(f"  LLM Model: {args.model or 'default'}")
+    print(f"  Embedding Provider: {args.embedding_provider}")
+    print(f"  Embedding Model: {args.embedding_model or 'default'}")
     print(f"  Parallel Workers: {args.parallel}")
     print(f"  Questions: {args.questions if args.questions else 'All'}")
 
@@ -81,11 +92,18 @@ def main():
     persona_generator = PersonaGenerator(random_seed=args.seed)
     print("  ✓ Persona generator")
 
-    llm_client = LLMClient(model=args.model, temperature=0.5)
-    print(f"  ✓ LLM client ({args.model})")
+    llm_client = create_llm_client(
+        provider=args.llm_provider,
+        model=args.model,
+        temperature=0.5
+    )
+    print(f"  ✓ LLM client ({args.llm_provider}: {llm_client.model})")
 
-    embedding_service = EmbeddingService(model_id="text-embedding-3-small")
-    print("  ✓ Embedding service")
+    embedding_service = create_embedding_service(
+        provider=args.embedding_provider,
+        model_id=args.embedding_model
+    )
+    print(f"  ✓ Embedding service ({args.embedding_provider}: {embedding_service.model_id})")
 
     scale_registry = create_default_scales()
     print(f"  ✓ Scale registry ({len(scale_registry.scales)} scales)")
@@ -171,8 +189,10 @@ def main():
         'screened_respondents': len(screened),
         'output_file': str(output_file),
         'models': {
-            'llm': args.model,
-            'embedding': 'text-embedding-3-small',
+            'llm_provider': args.llm_provider,
+            'llm_model': llm_client.model,
+            'embedding_provider': args.embedding_provider,
+            'embedding_model': embedding_service.model_id,
             'temperature': 0.5
         },
         'parallel_workers': args.parallel

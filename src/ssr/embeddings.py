@@ -1,36 +1,35 @@
 """
-Embedding Service
+OpenAI Embedding Service
 
-Wrapper for text embedding models (OpenAI API).
+Wrapper for OpenAI text embedding models.
 """
 
-from typing import List
+from typing import List, Optional
 import numpy as np
 from openai import OpenAI
 import time
 import os
+from .base_embeddings import BaseEmbeddingService
 
 
-class EmbeddingService:
-    """Service for generating text embeddings"""
+class EmbeddingService(BaseEmbeddingService):
+    """OpenAI embedding service for generating text embeddings"""
 
-    def __init__(self, model_id: str = "text-embedding-3-small", api_key: str = None):
+    def __init__(self, model_id: str = "text-embedding-3-small", api_key: Optional[str] = None):
         """
-        Initialize the embedding service.
+        Initialize the OpenAI embedding service.
 
         Args:
             model_id: OpenAI embedding model ID
             api_key: OpenAI API key (if None, uses OPENAI_API_KEY env var)
         """
-        self.model_id = model_id
-        self.api_key = api_key or os.getenv("OPENAI_API_KEY")
+        super().__init__(model_id, api_key)
 
+        self.api_key = api_key or os.getenv("OPENAI_API_KEY")
         if not self.api_key:
             raise ValueError("OpenAI API key must be provided or set in OPENAI_API_KEY env var")
 
         self.client = OpenAI(api_key=self.api_key)
-        self.max_retries = 3
-        self.retry_delay = 1  # seconds
 
     def embed_texts(self, texts: List[str]) -> np.ndarray:
         """
@@ -70,19 +69,6 @@ class EmbeddingService:
                     time.sleep(self.retry_delay * (attempt + 1))
                 else:
                     raise Exception(f"Failed to generate embeddings after {self.max_retries} attempts: {e}")
-
-    def embed_single(self, text: str) -> np.ndarray:
-        """
-        Generate embedding for a single text.
-
-        Args:
-            text: Text string to embed
-
-        Returns:
-            numpy array of shape (embedding_dim,)
-        """
-        embeddings = self.embed_texts([text])
-        return embeddings[0] if len(embeddings) > 0 else np.array([])
 
     def get_embedding_dimension(self) -> int:
         """

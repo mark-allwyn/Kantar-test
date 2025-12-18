@@ -6,6 +6,8 @@ Compares synthetic data against ground truth with proper column alignment.
 """
 
 import sys
+import subprocess
+import json
 from pathlib import Path
 import pandas as pd
 import numpy as np
@@ -126,10 +128,56 @@ def extract_numeric(val):
         return np.nan
 
 
+def get_git_metadata():
+    """Capture git metadata for experiment tracking"""
+    metadata = {}
+
+    try:
+        # Get current branch
+        result = subprocess.run(['git', 'rev-parse', '--abbrev-ref', 'HEAD'],
+                              capture_output=True, text=True, check=True)
+        metadata['branch'] = result.stdout.strip()
+    except:
+        metadata['branch'] = 'unknown'
+
+    try:
+        # Get commit hash
+        result = subprocess.run(['git', 'rev-parse', '--short', 'HEAD'],
+                              capture_output=True, text=True, check=True)
+        metadata['commit_hash'] = result.stdout.strip()
+    except:
+        metadata['commit_hash'] = 'unknown'
+
+    try:
+        # Get commit message
+        result = subprocess.run(['git', 'log', '-1', '--pretty=%B'],
+                              capture_output=True, text=True, check=True)
+        metadata['commit_message'] = result.stdout.strip()
+    except:
+        metadata['commit_message'] = 'unknown'
+
+    try:
+        # Check if there are uncommitted changes
+        result = subprocess.run(['git', 'status', '--porcelain'],
+                              capture_output=True, text=True, check=True)
+        metadata['has_uncommitted_changes'] = bool(result.stdout.strip())
+    except:
+        metadata['has_uncommitted_changes'] = False
+
+    return metadata
+
+
 def main():
     print("="*80)
     print("VALIDATION AND COMPARISON")
     print("="*80)
+
+    # Capture git metadata
+    git_meta = get_git_metadata()
+    print(f"\nGit Branch: {git_meta['branch']}")
+    print(f"Git Commit: {git_meta['commit_hash']}")
+    if git_meta['has_uncommitted_changes']:
+        print("⚠️  Uncommitted changes detected")
 
     # Load ground truth
     gt_path = Path('source docs/KAP400232611_Respondent_Data_Tech Enabled CZ.xlsx')
@@ -151,6 +199,31 @@ def main():
     print(f"\nLoading synthetic: {synthetic_file.name}")
     df_synthetic = pd.read_excel(synthetic_file, sheet_name=0)
     print(f"✓ Synthetic: {len(df_synthetic)} rows, {len(df_synthetic.columns)} columns")
+
+    # Load model configuration from metadata file
+    model_config = {}
+    metadata_file = synthetic_file.parent / f"metadata_{synthetic_file.stem}.json"
+    if metadata_file.exists():
+        try:
+            with open(metadata_file, 'r') as f:
+                metadata = json.load(f)
+                models = metadata.get('models', {})
+                model_config = {
+                    'n_respondents': metadata.get('n_respondents', 'unknown'),
+                    'seed': metadata.get('random_seed', metadata.get('seed', 'unknown')),
+                    'llm_provider': models.get('llm_provider', metadata.get('llm_provider', 'unknown')),
+                    'llm_model': models.get('llm_model', metadata.get('llm_model', 'unknown')),
+                    'embedding_provider': models.get('embedding_provider', metadata.get('embedding_provider', 'unknown')),
+                    'embedding_model': models.get('embedding_model', metadata.get('embedding_model', 'unknown'))
+                }
+                print(f"\nModel Configuration:")
+                print(f"  LLM: {model_config['llm_provider']}/{model_config['llm_model']}")
+                print(f"  Embedding: {model_config['embedding_provider']}/{model_config['embedding_model']}")
+                print(f"  Respondents: {model_config['n_respondents']}, Seed: {model_config['seed']}")
+        except Exception as e:
+            print(f"\n⚠️  Could not load metadata: {e}")
+    else:
+        print(f"\n⚠️  Metadata file not found: {metadata_file.name}")
 
     # Reshape both datasets
     print("\n" + "="*80)
@@ -280,7 +353,28 @@ def main():
 
 Generated: {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}
 
+Git Metadata:
+{'='*80}
+  Branch: {git_meta['branch']}
+  Commit: {git_meta['commit_hash']}
+  Uncommitted Changes: {'Yes' if git_meta['has_uncommitted_changes'] else 'No'}
+
+Model Configuration:
+{'='*80}"""
+
+    if model_config:
+        summary_report += f"""
+  LLM: {model_config['llm_provider']}/{model_config['llm_model']}
+  Embedding: {model_config['embedding_provider']}/{model_config['embedding_model']}
+  Respondents: {model_config['n_respondents']}
+  Seed: {model_config['seed']}
+"""
+    else:
+        summary_report += "\n  (Model configuration not available)\n"
+
+    summary_report += f"""
 Dataset Sizes:
+{'='*80}
   Ground Truth: {len(df_ground_truth)} respondents, {len(df_gt_long)} responses
   Synthetic: {len(df_synthetic)} respondents, {len(df_syn_long)} responses
 
@@ -355,6 +449,29 @@ Worst Performing Questions (Highest KL Divergence):
         f.write(summary_report)
 
     print(f"✓ Saved report: {report_file}")
+
+    # If on an experiment branch, save a copy to data/experiments/<branch-name>/
+    if git_meta['branch'].startswith('experiment/'):
+        exp_dir = Path('data/experiments') / git_meta['branch'].replace('experiment/', '')
+        exp_dir.mkdir(parents=True, exist_ok=True)
+
+        # Save all validation outputs to experiment directory
+        exp_metrics_file = exp_dir / 'validation_metrics.csv'
+        df_metrics.to_csv(exp_metrics_file, index=False)
+
+        exp_report_file = exp_dir / 'validation_report.txt'
+        with open(exp_report_file, 'w') as f:
+            f.write(summary_report)
+
+        # Save git metadata as JSON
+        exp_meta_file = exp_dir / 'git_metadata.json'
+        with open(exp_meta_file, 'w') as f:
+            json.dump({**git_meta, **model_config}, f, indent=2)
+
+        print(f"\n✓ Experiment results saved to: {exp_dir}")
+        print(f"  - {exp_metrics_file.name}")
+        print(f"  - {exp_report_file.name}")
+        print(f"  - {exp_meta_file.name}")
 
     print("\n" + summary_report)
 

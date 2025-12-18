@@ -1,17 +1,18 @@
 """
-LLM Client
+OpenAI LLM Client
 
-Wrapper for OpenAI GPT-4o API to generate synthetic respondent answers.
+Wrapper for OpenAI GPT models to generate synthetic respondent answers.
 """
 
-from typing import Optional, List, Dict
+from typing import Optional, List
 import time
 import os
 from openai import OpenAI
+from .base import BaseLLMClient
 
 
-class LLMClient:
-    """Client for generating LLM responses"""
+class LLMClient(BaseLLMClient):
+    """OpenAI GPT client for generating LLM responses"""
 
     def __init__(self,
                  model: str = "gpt-4o",
@@ -19,7 +20,7 @@ class LLMClient:
                  temperature: float = 0.5,
                  max_tokens: int = 500):
         """
-        Initialize the LLM client.
+        Initialize the OpenAI LLM client.
 
         Args:
             model: OpenAI model ID (default: gpt-4o)
@@ -27,17 +28,13 @@ class LLMClient:
             temperature: Sampling temperature (default: 0.5 per paper)
             max_tokens: Maximum tokens in response
         """
-        self.model = model
-        self.temperature = temperature
-        self.max_tokens = max_tokens
-        self.api_key = api_key or os.getenv("OPENAI_API_KEY")
+        super().__init__(model, api_key, temperature, max_tokens)
 
+        self.api_key = api_key or os.getenv("OPENAI_API_KEY")
         if not self.api_key:
             raise ValueError("OpenAI API key must be provided or set in OPENAI_API_KEY env var")
 
         self.client = OpenAI(api_key=self.api_key)
-        self.max_retries = 3
-        self.retry_delay = 1  # seconds
 
     def generate_response(self,
                          system_prompt: str,
@@ -80,23 +77,3 @@ class LLMClient:
                     time.sleep(self.retry_delay * (attempt + 1))
                 else:
                     raise Exception(f"Failed to generate response after {self.max_retries} attempts: {e}")
-
-    def generate_batch(self,
-                      system_prompt: str,
-                      user_prompts: List[str],
-                      temperature: Optional[float] = None) -> List[str]:
-        """
-        Generate multiple responses.
-
-        Args:
-            system_prompt: System message (same for all)
-            user_prompts: List of user messages
-            temperature: Override default temperature
-
-        Returns:
-            List of generated responses
-        """
-        return [
-            self.generate_response(system_prompt, prompt, temperature)
-            for prompt in user_prompts
-        ]
